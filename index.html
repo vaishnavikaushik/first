@@ -1,0 +1,213 @@
+<head>
+<title>Space Mission</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:black;
+    color:white;
+    text-align:center;
+    margin:0;
+    animation:fadeIn 2s;
+}
+
+/* Page fade animation */
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Moving stars */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation: moveStars 20s linear infinite, twinkle 2s infinite;
+    z-index:-2;
+}
+
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:2000px 2000px;}
+}
+
+@keyframes twinkle{
+0%{opacity:0.6;}
+50%{opacity:1;}
+100%{opacity:0.6;}
+}
+
+/* Shooting star */
+.shooting-star{
+position:fixed;
+top:20%;
+left:-100px;
+width:3px;
+height:80px;
+background:linear-gradient(white, transparent);
+transform:rotate(45deg);
+animation:shoot 5s linear infinite;
+z-index:-1;
+}
+
+@keyframes shoot{
+0%{
+left:-100px;
+top:10%;
+opacity:1;
+}
+100%{
+left:110%;
+top:60%;
+opacity:0;
+}
+}
+
+/* Flying rocket */
+.rocket{
+position:fixed;
+bottom:40px;
+left:-100px;
+width:80px;
+animation:fly 8s linear infinite;
+}
+
+@keyframes fly{
+0%{left:-100px;}
+100%{left:110%;}
+}
+
+/* Title */
+h1{
+font-size:40px;
+background:linear-gradient(cyan,blue);
+-webkit-background-clip:text;
+color:transparent;
+margin-top:20px;
+}
+
+/* Navigation */
+nav{
+background:#111;
+padding:12px;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:cyan;
+}
+
+/* Cards */
+.box{
+background:#111;
+padding:20px;
+margin:20px auto;
+border-radius:10px;
+width:300px;
+transition:0.3s;
+backdrop-filter: blur(5px);
+}
+
+.box:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px cyan;
+}
+
+/* Images */
+img{
+transition:0.4s;
+border-radius:8px;
+}
+
+img:hover{
+transform:rotate(3deg) scale(1.1);
+}
+
+/* Button */
+button{
+background:cyan;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:white;
+}
+
+/* Footer */
+footer{
+margin-top:40px;
+padding:15px;
+background:#111;
+color:cyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- Shooting star -->
+<div class="shooting-star"></div>
+
+<!-- Flying rocket -->
+<img src="https://cdn-icons-png.flaticon.com/512/3212/3212608.png" class="rocket">
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Missions</a>
+<a href="#">About</a>
+</nav>
+
+<h1>Famous Space Mission</h1>
+
+<div class="box">
+<h2>Apollo 11</h2>
+<img src="apollo 11.jpg" width="250">
+<p>The first mission that landed humans on moon in 1969.</p>
+<button onclick="alert('Apollo 11 Launching 🚀')">Launch Mission</button>
+</div>
+
+<div class="box">
+<h2>Challenger</h2>
+<img src="space.jfif" width="250">
+<p>A NASA space shuttle mission launched in 1986.</p>
+<button onclick="alert('Challenger Launching 🚀')">Launch Mission</button>
+</div>
+
+<div class="box">
+<h2>Mars Rover</h2>
+<img src="mars.jfif" width="250">
+<p>Robots sent to Mars to explore the planet.</p>
+<button onclick="alert('Mars Rover Exploring 🔴')">Launch Mission</button>
+</div>
+
+<div class="box">
+<h2>Artemis I</h2>
+<img src="ar.jfif" width="250">
+<p>A NASA mission aiming to return humans to the Moon.</p>
+<button onclick="alert('Artemis Launching 🚀')">Launch Mission</button>
+</div>
+
+<footer>
+<p>Made for Hack Club Flavour Town 🚀</p>
+</footer>
+
+</body>
+</html>
